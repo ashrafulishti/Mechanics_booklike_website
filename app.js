@@ -119,6 +119,7 @@
 
   // Typeset the destination before jumping, so the page does not shift after arrival.
   function goTo(target, offset) {
+    if (window.BookSpread && window.BookSpread.active()) return window.BookSpread.goTo(target);
     const at = chunks.findIndex(c => target === c || target.contains(c) || c.contains(target));
     if (at >= 0) chunks.slice(Math.max(0, at - 8), at + 20).forEach(render);
     target.scrollIntoView({ behavior: "instant", block: "start" });
@@ -856,6 +857,9 @@
       sims[kind](root, controls, readout);
     });
   }
+
+  // Used by spread.js (two-page view).
+  window.BookApi = { renderAll, goTo, chunks: () => chunks };
 
   /* ---------- Start ---------- */
   function start() {
