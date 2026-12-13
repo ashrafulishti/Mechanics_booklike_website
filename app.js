@@ -445,7 +445,13 @@
       beforePrint.forEach(d => { d.open = true; });
     });
     addEventListener("afterprint", () => beforePrint.forEach(d => { d.open = false; }));
-    $("#btn-print").addEventListener("click", () => print());
+    // The Print button opens the typeset PDF edition (keep it beside index.html).
+    // Ctrl/Cmd+P still prints the page itself through the beforeprint handler above.
+    const PRINT_PDF = "PHY0533_Mechanics_Waves_Heat_Radiation_Textbook.pdf";
+    $("#btn-print").addEventListener("click", () => {
+      const win = window.open(PRINT_PDF, "_blank", "noopener");
+      if (!win) location.href = PRINT_PDF;   // pop-up blocked: open it in this tab instead
+    });
 
     const bar = $(".toolbar");
     const measure = () => document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
