@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHY 0533 1203D · Mechanics, Waves, Heat, Thermodynamics &amp; Radiation</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#book">Skip to the text</a>
+
+  <header class="toolbar">
+    <button type="button" id="btn-toc" aria-controls="sidebar" aria-expanded="true">Contents</button>
+    <span class="running-head">PHY 0533 1203D</span>
+    <input type="search" id="search" placeholder="Search the book…  ( / )" aria-label="Search the book" autocomplete="off">
+    <div class="tools">
+      <button type="button" id="btn-expand">Expand all</button>
+      <button type="button" id="btn-collapse">Collapse all</button>
+      <label class="theme-pick">Paper
+        <select id="theme">
+          <option value="ivory">Crisp ivory</option>
+          <option value="sepia">Warm sepia</option>
+          <option value="dark">Dark slate</option>
+        </select>
+      </label>
+      <button type="button" id="btn-print">Print</button>
+    </div>
+  </header>
+
+  <nav class="sidebar" id="sidebar" aria-label="Table of contents">
+    <div class="progress">
+      <div class="progress-label"><span>Course progress</span><output id="progress-text">0%</output></div>
+      <progress id="progress-bar" max="100" value="0" aria-label="Course completion"></progress>
+    </div>
+    <div id="search-results" hidden aria-live="polite"></div>
+    <h2 class="toc-head">Contents</h2>
+    <ol class="toc" id="toc">
+      <li class="toc-ch" data-ch="ch0">
+        <a class="toc-title" href="#ch0">Front Matter &amp; Appendices</a>
+        <ol>
+          <li><a href="#sec-0-0" data-sec="sec-0-0">Preface &amp; Reference Matrix</a></li>
+          <li><a href="#sec-0-1" data-sec="sec-0-1" data-track>0.1 Units, Dimensions &amp; Significant Figures</a></li>
+          <li><a href="#sec-0-2" data-sec="sec-0-2" data-track>0.2 Vector Algebra &amp; Calculus Primer</a></li>
+        </ol>
+      </li>
+      <li class="toc-ch" data-ch="ch1">
+        <a class="toc-title" href="#ch1"><span class="unit">Unit I</span>1 · Mechanics &amp; Gravitation</a>
+        <ol>
+          <li><a href="#sec-1-1" data-sec="sec-1-1" data-track>1.1 Motion in One &amp; Two Dimensions</a></li>
+          <li><a href="#sec-1-2" data-sec="sec-1-2" data-track>1.2 Projectile Motion</a></li>
+          <li><a href="#sec-1-3" data-sec="sec-1-3" data-track>1.3 Newton's Laws of Motion</a></li>
+          <li><a href="#sec-1-5" data-sec="sec-1-5" data-track>1.5 Central Forces &amp; Gravitation</a></li>
+          <li><a href="#sec-1-6" data-sec="sec-1-6" data-track>1.6 Kepler's Laws</a></li>
+        </ol>
+      </li>
+      <li class="toc-ch" data-ch="ch2">
+        <a class="toc-title" href="#ch2"><span class="unit">Unit II</span>2 · Waves &amp; Vibrations</a>
+        <ol>
+          <li><a href="#sec-2-1" data-sec="sec-2-1" data-track>2.1 Simple Harmonic Motion</a></li>
+          <li><a href="#sec-2-2" data-sec="sec-2-2" data-track>2.2 Composition of S.H.M.s &amp; Lissajous</a></li>
+          <li><a href="#sec-2-3" data-sec="sec-2-3" data-track>2.3 Damped Vibrations</a></li>
+          <li><a href="#sec-2-4" data-sec="sec-2-4" data-track>2.4 Forced Vibrations &amp; Resonance</a></li>
+          <li><a href="#sec-2-5" data-sec="sec-2-5" data-track>2.5 Waves in Elastic Media</a></li>
+          <li><a href="#sec-2-6" data-sec="sec-2-6" data-track>2.6 Interference, Beats &amp; Standing Waves</a></li>
+          <li><a href="#sec-2-7" data-sec="sec-2-7" data-track>2.7 Velocity of Sound &amp; Strings</a></li>
+          <li><a href="#sec-2-8" data-sec="sec-2-8" data-track>2.8 Fourier's Theorem</a></li>
+        </ol>
+      </li>
+      <li class="toc-ch" data-ch="ch3">
+        <a class="toc-title" href="#ch3"><span class="unit">Unit III</span>3 · Heat &amp; Thermodynamics</a>
+        <ol>
+          <li><a href="#sec-3-1" data-sec="sec-3-1" data-track>3.1 Principles of Thermometry</a></li>
+          <li><a href="#sec-3-2" data-sec="sec-3-2" data-track>3.2 Kinetic Theory of Gases</a></li>
+          <li><a href="#sec-3-3" data-sec="sec-3-3" data-track>3.3 Zeroth &amp; First Laws</a></li>
+          <li><a href="#sec-3-4" data-sec="sec-3-4" data-track>3.4 Second Law &amp; Carnot Cycle</a></li>
+          <li><a href="#sec-3-5" data-sec="sec-3-5" data-track>3.5 Entropy</a></li>
+        </ol>
+      </li>
+      <li class="toc-ch" data-ch="ch4">
+        <a class="toc-title" href="#ch4"><span class="unit">Unit IV</span>4 · Thermal Radiation</a>
+        <ol>
+          <li><a href="#sec-4-1" data-sec="sec-4-1" data-track>4.1 Blackbody Radiation &amp; Kirchhoff</a></li>
+          <li><a href="#sec-4-2" data-sec="sec-4-2" data-track>4.2 Stefan–Boltzmann &amp; Wien</a></li>
+          <li><a href="#sec-4-3" data-sec="sec-4-3" data-track>4.3 Rayleigh–Jeans Law</a></li>
+          <li><a href="#sec-4-4" data-sec="sec-4-4" data-track>4.4 Planck's Radiation Law</a></li>
+          <li><a href="#sec-4-5" data-sec="sec-4-5">Problems &amp; Self-test</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <main id="book">
+    <section class="title-page" id="title-page">
+      <p class="course-code">PHY 0533 1203D</p>
+      <h1>Mechanics, Waves, Heat &amp; Thermodynamics, and Radiation</h1>
+      <p class="subtitle">A calculus-based undergraduate physics textbook</p>
+      <hr>
+      <p class="credits">3.0 Credits</p>
+      <table class="text-map">
+        <caption>Primary textbook mapping</caption>
+        <tr><th>Unit I · Mechanics</th><td>Resnick, Halliday &amp; Krane, <i>Physics</i>, 5th ed.</td></tr>
+        <tr><th>Unit II · Waves</th><td>S. P. Puri; Resnick &amp; Halliday</td></tr>
+        <tr><th>Unit III · Heat</th><td>Saha &amp; Srivastava; Resnick &amp; Halliday</td></tr>
+        <tr><th>Unit IV · Radiation</th><td>Saha &amp; Srivastava; Resnick &amp; Halliday</td></tr>
+      </table>
+      <p class="colophon">Set in Crimson Pro, with mathematics typeset by KaTeX 0.16.11. Works offline.</p>
+    </section>
+
+    <noscript><p class="notice">This book needs JavaScript to display its chapters.</p></noscript>
+    <div class="chapter" id="ch0" data-ch="ch0"></div>
+    <div class="chapter" id="ch1" data-ch="ch1"></div>
+    <div class="chapter" id="ch2" data-ch="ch2"></div>
+    <div class="chapter" id="ch3" data-ch="ch3"></div>
+    <div class="chapter" id="ch4" data-ch="ch4"></div>
+  </main>
+
+  <button type="button" id="to-top" hidden aria-label="Back to top">↑ Top</button>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script>window.BOOK_CHAPTERS = window.BOOK_CHAPTERS || {};</script>
+  <!-- Chapter files register themselves in window.BOOK_CHAPTERS. A missing file is simply skipped. -->
+  <script src="chapters/ch0.js"></script>
+  <script src="chapters/ch1.js"></script>
+  <script src="chapters/ch2.js"></script>
+  <script src="chapters/ch3.js"></script>
+  <script src="chapters/ch4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

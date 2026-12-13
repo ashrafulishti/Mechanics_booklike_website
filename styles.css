@@ -1,0 +1,367 @@
+/* PHY 0533 1203D — academic book stylesheet */
+
+/* ---------- Paper themes ---------- */
+:root, [data-theme="ivory"] {
+  --paper:#fdfcf7; --panel:#f5f3ea; --ink:#1c1b19; --muted:#5f5b52; --rule:#d5d0c0;
+  --accent:#7a1f1f; --blue:#1f4e79; --green:#2f6134; --amber:#8a5a00; --mark:#ffe58a;
+  color-scheme: light;
+}
+[data-theme="sepia"] {
+  --paper:#f4ecd8; --panel:#eadfc4; --ink:#3b2f20; --muted:#6d5c45; --rule:#cbb994;
+  --accent:#83301b; --blue:#2b5070; --green:#45602a; --amber:#855000; --mark:#f5d567;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper:#1b2027; --panel:#232a33; --ink:#dfe3e8; --muted:#9aa5b1; --rule:#3a444f;
+  --accent:#f0968c; --blue:#85bdf0; --green:#93cf98; --amber:#e8bd6a; --mark:#6b5600;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Crimson Pro", "EB Garamond", "STIX Two Text", Georgia, serif;
+  font-size: 1.19rem; line-height: 1.55;
+}
+a { color: var(--blue); }
+button, select, input { font: inherit; font-size: 1rem; color: var(--ink); }
+button, select {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 3px;
+  padding: .25rem .65rem; min-height: 2.1rem; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999rem; }
+.skip-link:focus { left: .5rem; top: .5rem; z-index: 60; background: var(--paper); padding: .4rem; }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 30; min-height: 3.5rem;
+  display: flex; align-items: center; gap: .75rem; padding: .5rem 1rem;
+  background: var(--panel); border-bottom: 1px solid var(--rule);
+}
+.running-head { font-variant: small-caps; letter-spacing: .06em; white-space: nowrap; }
+#search {
+  flex: 1; min-width: 8rem; max-width: 24rem; padding: .3rem .6rem;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 3px;
+}
+.tools { display: flex; gap: .4rem; margin-left: auto; align-items: center; }
+.theme-pick { display: flex; gap: .35rem; align-items: center; font-size: 1rem; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed; top: 3.5rem; bottom: 0; left: 0; width: 19rem; z-index: 20;
+  overflow-y: auto; padding: 1rem 1rem 3rem; background: var(--panel);
+  border-right: 1px solid var(--rule); font-size: 1.02rem; line-height: 1.3;
+}
+body.toc-closed .sidebar { display: none; }
+.progress-label { display: flex; justify-content: space-between; font-variant: small-caps; }
+progress { width: 100%; height: .5rem; accent-color: var(--accent); }
+.toc-head { font-size: 1.1rem; font-variant: small-caps; border-bottom: 1px solid var(--rule); }
+.toc, .toc ol { list-style: none; margin: 0; padding: 0; }
+.toc-ch { margin-bottom: .9rem; }
+.toc a { display: block; padding: .18rem .3rem; color: var(--ink); text-decoration: none; border-radius: 3px; }
+.toc a:hover { background: var(--paper); }
+.toc ol a { padding-left: .9rem; }
+.toc-title { font-weight: 700; }
+.toc .unit { display: block; font-weight: 400; font-size: .85rem; font-variant: small-caps; color: var(--accent); }
+.toc a.current { color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+.toc a.studied::after { content: " ✓"; color: var(--green); }
+#search-results { margin: .75rem 0; }
+#search-results ol { list-style: none; padding: 0; margin: .4rem 0; }
+#search-results li { margin-bottom: .5rem; }
+#search-results a { display: block; text-decoration: none; color: var(--ink); border-left: 2px solid var(--rule); padding-left: .5rem; }
+#search-results small { display: block; color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+
+/* ---------- Page ---------- */
+main { margin-left: 19rem; padding: 5rem 1.25rem 6rem; }
+body.toc-closed main { margin-left: 0; }
+.chapter, .title-page { max-width: 46rem; margin: 0 auto; }
+.chapter { counter-reset: equation; }
+p { text-align: justify; hyphens: auto; margin: .7em 0; }
+h1, h2, h3, h4 { line-height: 1.22; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.6rem 0 1rem; }
+h3 { font-size: 1.28rem; margin: 1.8rem 0 .6rem; }
+h4 { font-size: 1.12rem; font-style: italic; margin: 1.2rem 0 .4rem; }
+hr { border: 0; border-top: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+th, td { padding: .35rem .6rem; text-align: left; vertical-align: top; }
+thead th, tr:first-child th[scope="col"] { border-bottom: 1px solid var(--ink); }
+caption { font-variant: small-caps; padding: .3rem; }
+.table-wrap { overflow-x: auto; }
+code, .eq-tag, .katex .tag { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .82em; }
+sup, sub { line-height: 0; }
+
+/* ---------- Title page ---------- */
+.title-page { min-height: 70vh; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.title-page p { text-align: center; }
+.title-page h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; margin: .4em 0; }
+.title-page hr { width: 6rem; border-color: var(--ink); }
+.course-code { letter-spacing: .15em; color: var(--accent); }
+.subtitle { font-style: italic; }
+.colophon { font-size: .95rem; color: var(--muted); margin-top: 2rem; }
+
+/* ---------- Chapter opening ---------- */
+.chapter:not(:empty) { border-top: 3px double var(--rule); margin-top: 4rem; padding-top: 2rem; }
+.chapter-open { text-align: center; margin-bottom: 2rem; }
+.chapter-number { font-variant: small-caps; letter-spacing: .12em; color: var(--accent); margin: 0; text-align: center; }
+.chapter-open h1 { font-size: 2.2rem; margin: .3rem 0; }
+.chapter-open::after { content: ""; display: block; width: 8rem; margin: 1rem auto 0; border-top: 1px solid var(--ink); }
+.objectives, .blueprint, .takeaways, .formula-sheet {
+  border: 1px solid var(--rule); background: var(--panel); padding: .4rem 1.2rem; margin: 1.4rem 0;
+}
+.blueprint { border-top: 4px solid var(--accent); }
+.takeaways { border-top: 4px solid var(--green); }
+.formula-sheet { border-top: 4px solid var(--blue); }
+.box-title { font-variant: small-caps; font-size: 1.2rem; font-weight: 700; margin: .5rem 0; text-align: left; }
+
+/* ---------- LaTeX-style environments ----------
+   Markup: <div class="env theorem"><p class="env-head">Theorem 1.2 (Work–energy)</p> … </div> */
+.env { margin: 1.4rem 0; padding: .1rem 0 .1rem 1.1rem; border-left: 3px solid var(--rule); }
+.env-head { font-weight: 700; margin: .2em 0; text-align: left; }
+.definition { border-color: var(--blue); }
+.theorem, .law { border-color: var(--accent); }
+.theorem > p:not(.env-head), .law > p:not(.env-head) { font-style: italic; }
+.derivation, .proof { border-color: var(--muted); }
+.derivation::after, .proof::after { content: "■"; display: block; text-align: right; }
+details.env > summary, details.problem > summary { cursor: pointer; font-weight: 700; }
+details.example { border-color: var(--green); }
+.step-label { font-variant: small-caps; font-weight: 700; color: var(--green); }
+
+/* Exam traps, margin notes, extension pill */
+.trap { margin: 1.3rem 0; padding: .5rem 1rem; border: 1px dashed var(--amber); }
+.trap::before { content: "Exam trap"; display: block; font-variant: small-caps; font-weight: 700; color: var(--amber); }
+.sidenote { font-size: .97rem; color: var(--muted); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .4rem 0; margin: 1rem 0; }
+.ext-badge {
+  display: inline-block; font-size: .8rem; font-weight: 400; font-style: normal; line-height: 1.4;
+  padding: 0 .6rem; border: 1px solid var(--muted); border-radius: 99px; color: var(--muted); vertical-align: middle;
+}
+.ext-badge::before { content: "Extension · Beyond Core Syllabus"; }
+.extension { border-left: 3px dotted var(--muted); padding-left: 1.1rem; margin: 1.5rem 0; }
+
+/* Wide screens with the contents closed have room for true margin notes */
+@media (min-width: 82rem) {
+  body.toc-closed .sidenote { float: right; clear: right; width: 14rem; margin: .2rem -16rem 1rem 0; border-bottom: 0; }
+}
+
+/* ---------- Figures ---------- */
+figure { margin: 1.6rem 0; text-align: center; }
+figure svg { max-width: 100%; height: auto; color: var(--ink); }
+figcaption { font-size: 1rem; color: var(--muted); margin-top: .4rem; }
+
+/* ---------- Equations and Copy LaTeX ---------- */
+.katex { font-size: 1.08em; }
+.eq-wrap { position: relative; margin: .4rem 0; }
+.eq-wrap .katex-display { overflow-x: auto; overflow-y: hidden; padding: .35rem 0; margin: .5rem 0; }
+.copy-tex {
+  position: absolute; top: -.6rem; right: 0; font-size: .8rem; min-height: 0; padding: .05rem .45rem;
+  opacity: 0; transition: opacity .15s;
+}
+.eq-wrap:hover .copy-tex, .copy-tex:focus-visible { opacity: 1; }
+@media (hover: none) { .copy-tex { opacity: .75; } }
+
+/* ---------- Section progress ---------- */
+.studied-toggle { display: inline-flex; gap: .4rem; align-items: center; font-size: .95rem; color: var(--muted); margin-top: -.5rem; cursor: pointer; }
+.studied-toggle input { accent-color: var(--green); width: 1rem; height: 1rem; }
+
+/* ---------- Quizzes and problems ---------- */
+.quiz { border: 1px solid var(--rule); padding: .5rem 1.2rem 1rem; margin: 1.6rem 0; }
+.quiz fieldset { border: 0; padding: 0; margin: .8rem 0; min-width: 0; }
+.quiz legend { padding: 0; font-weight: 600; }
+.quiz label { display: flex; gap: .5rem; align-items: baseline; padding: .15rem .3rem; cursor: pointer; }
+.quiz label.right { box-shadow: inset 3px 0 0 var(--green); }
+.quiz label.wrong { box-shadow: inset 3px 0 0 var(--accent); }
+.verdict { margin: .3rem 0; font-weight: 700; }
+.quiz-actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+details.problem { border-bottom: 1px solid var(--rule); padding: .5rem 0; }
+details.problem > summary { font-weight: 400; }
+details.problem .solution { padding-left: 1.1rem; }
+
+/* ---------- Simulations ---------- */
+.sim { border: 1px solid var(--rule); background: var(--panel); padding: .8rem 1rem 1rem; margin: 1.6rem 0; }
+.sim-title { font-variant: small-caps; font-weight: 700; margin: 0 0 .5rem; text-align: left; }
+.sim canvas { display: block; width: 100%; background: var(--paper); border: 1px solid var(--rule); margin-top: .6rem; }
+.sim-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: center; }
+.sim-controls label { display: flex; gap: .45rem; align-items: center; font-size: 1.02rem; }
+.sim-controls input[type="range"] { width: 9rem; accent-color: var(--accent); }
+.sim-controls output { min-width: 4.5rem; font-variant-numeric: tabular-nums; }
+.sim-readout { font-variant-numeric: tabular-nums; margin: .6rem 0 0; text-align: left; hyphens: manual; }
+.harmonics { display: flex; flex-wrap: wrap; gap: .3rem; }
+.harmonics button { min-width: 2.2rem; }
+button:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ---------- Glossary and notices ---------- */
+.glossary dt { font-weight: 700; margin-top: .6rem; }
+.glossary dd { margin-left: 1.2rem; }
+.notice { max-width: 46rem; margin: 3rem auto; border: 1px dashed var(--rule); padding: 1rem; text-align: center; color: var(--muted); }
+
+#to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 25; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 68rem) {
+  .running-head { display: none; }
+  .toolbar { flex-wrap: wrap; }
+  .tools { flex-wrap: wrap; margin-left: 0; }
+  #search { max-width: none; }
+}
+@media (max-width: 56rem) {
+  main, body.toc-closed main { margin-left: 0; }
+  .sidebar { width: min(19rem, 88vw); top: var(--bar-h, 3.5rem); }
+}
+@media (max-width: 40rem) {
+  body { font-size: 1.1rem; }
+  p { text-align: left; }
+  main { padding-left: 1rem; padding-right: 1rem; }
+  .toolbar { gap: .4rem; padding: .4rem .5rem; }
+  .tools { width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .tools button, .tools select { font-size: .92rem; white-space: nowrap; }
+  .theme-pick { font-size: 0; }
+  #btn-print { display: none; }
+}
+main { padding-top: calc(var(--bar-h, 3.5rem) + 1.5rem); }
+.sidebar { top: var(--bar-h, 3.5rem); }
+html { scroll-padding-top: calc(var(--bar-h, 3.5rem) + 1rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  :root, [data-theme] { --paper:#fff; --panel:#fff; --ink:#000; --muted:#333; --rule:#999; --accent:#000; --blue:#000; --green:#000; --amber:#000; }
+  .toolbar, .sidebar, #to-top, .copy-tex, .studied-toggle, .sim, .quiz-actions, .skip-link, .notice { display: none !important; }
+  main, body.toc-closed main { margin: 0; padding: 0; }
+  body { font-size: 11pt; }
+  .title-page { break-after: page; min-height: 0; }
+  .chapter:not(:empty) { break-before: page; border-top: 0; margin: 0; }
+  h2, h3, .env-head { break-after: avoid; }
+  figure, .trap, table { break-inside: avoid; }
+}
+
+/* roomier layout */
+main p, main li { line-height: 1.75; }
+main li { margin-bottom: .5rem; }
+details p { margin: .9rem 0; }
+.step-label { display: block; margin-bottom: .25rem; }
+main table { border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; }
+main th, main td { border: 1px solid var(--rule); padding: .45rem .8rem; text-align: left; }
+
+/* ===== Printed-book look ===== */
+[data-theme="ivory"], :root { --desk:#8d8a84; }
+[data-theme="sepia"] { --desk:#8a7b60; }
+[data-theme="dark"] { --desk:#0d0f12; }
+body { background: var(--desk); font-family: KaTeX_Main, "Latin Modern Roman", "Times New Roman", serif; font-size: 1.1rem; }
+.katex { font-size: 1em; }
+.chapter:not(:empty), .title-page {
+  background: var(--paper); max-width: 50rem; margin: 0 auto 2.5rem; border: 0;
+  padding: 5rem clamp(1.25rem, 6vw, 5.5rem); box-shadow: 0 2px 14px rgb(0 0 0 / .35);
+}
+a { color: inherit; }
+main p { line-height: 1.6; margin: 0; }
+main p + p { text-indent: 1.5em; }
+main .env p, main details p, main .title-page p, main p:has(> .step-label) { text-indent: 0; }
+main h2 { font-size: 1.5rem; margin: 3rem 0 1rem; }
+main h3 { font-size: 1.2rem; margin: 2rem 0 .7rem; }
+.chapter-open { text-align: left; margin: 0 0 3rem; }
+.chapter-number { text-align: left; color: var(--ink); font-size: 1.4rem; font-weight: 700; font-variant: normal; letter-spacing: 0; }
+.chapter-open h1 { font-size: 2.4rem; }
+.chapter-open::after { display: none; }
+.course-code, .box-title, .step-label { color: var(--ink); }
+.step-label { display: inline; font-variant: normal; font-style: italic; }
+.objectives, .blueprint, .takeaways, .formula-sheet {
+  background: none; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: .5rem 0;
+}
+.env, .extension, details.example { border: 0; padding: 0; }
+.env.example { margin: 2rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .7rem 0; }
+.trap { border: 0; padding: 0 2rem; font-size: .95em; }
+.trap::before { content: "Caution."; display: inline; color: var(--ink); font-variant: normal; margin-right: .5em; }
+main table { display: table; width: auto; margin: 1.5rem auto; border-width: 1.5px 0; }
+main th, main td { border: 0; }
+main thead th { border-bottom: 1px solid var(--ink); }
+figcaption { color: var(--ink); font-size: .95rem; }
+.toolbar, .sidebar { background: var(--paper); box-shadow: none; }
+@media print { body { background: #fff; } .chapter:not(:empty), .title-page { box-shadow: none; padding: 0; break-before: page; } }
+
+/* Reference problem lists (chapters 2 to 4) */
+.ref-problems { list-style: none; padding-left: 0; }
+.ref-problems li { margin: .35rem 0; }
+/* ===== Readability pass: boxes, headings, problems, small screens ===== */
+main h2 { border-bottom: 2px solid var(--rule); padding-bottom: .35rem; }
+main h3 { color: var(--accent); }
+main h4 { font-style: normal; margin: 1.4rem 0 .4rem; }
+main .env { margin: 1.6rem 0; padding: .8rem 1.1rem; border-left: 4px solid var(--muted); background: var(--panel); border-radius: 0 6px 6px 0; }
+main .env.law, main .env.theorem { border-left-color: var(--accent); }
+main .env.definition { border-left-color: var(--blue); }
+main .env-head { margin: 0 0 .5rem; }
+main .env h4:first-of-type { margin-top: 1rem; }
+main .objectives, main .blueprint, main .takeaways, main .formula-sheet {
+  border: 1px solid var(--rule); border-top: 4px solid var(--blue); background: var(--panel);
+  border-radius: 6px; padding: .6rem 1.1rem; margin: 1.6rem 0;
+}
+main .blueprint { border-top-color: var(--accent); }
+main .takeaways { border-top-color: var(--green); }
+main .trap { border: 1px dashed var(--amber); border-radius: 6px; padding: .7rem 1.1rem; }
+main details.problem { border: 1px solid var(--rule); border-radius: 6px; padding: .6rem .9rem; margin: .6rem 0; }
+main details.problem[open] { background: var(--panel); }
+main details.problem .solution { padding: .5rem 0 0; margin-top: .5rem; border-top: 1px solid var(--rule); }
+.theory-list li { padding-left: .2rem; }
+.sim-controls label { flex-wrap: wrap; }
+@media (max-width: 40rem) {
+  .chapter:not(:empty), .title-page { padding-left: 1rem; padding-right: 1rem; }
+  main { padding-left: .4rem; padding-right: .4rem; }
+  main .env, main .objectives, main .blueprint, main .takeaways, main .formula-sheet { padding-left: .7rem; padding-right: .7rem; }
+  main th, main td { padding: .35rem .4rem; font-size: .92rem; }
+  .katex-display > .katex > .katex-html > .tag { position: static; display: block; text-align: right; }
+  .sim-controls input[type="range"] { width: 100%; }
+}
+.katex { position: relative; }
+
+/* ===== Book page layout and speed ===== */
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:root { --gutter: clamp(1.15rem, 6vw, 5rem); }
+.chapter:not(:empty), .title-page { max-width: 44rem; padding: 3.5rem var(--gutter); }
+/* Each section opens like a new page; off-screen sections are not laid out. */
+.book-section {
+  margin: 2.5rem calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter) 0;
+  border-top: 14px solid var(--desk);
+  content-visibility: auto; contain-intrinsic-size: auto 3000px;
+}
+.book-section > h2:first-child { margin-top: .5rem; }
+.sidenote { float: none !important; margin-right: 0 !important; width: auto !important; }
+main p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+main .sim-readout, main .box-title, main .env-head, main .sim-title { text-align: left; }
+
+/* Tablet */
+@media (max-width: 68rem) { body { font-size: 1.06rem; } }
+
+/* Phone: a full-width page with book-sized type */
+@media (max-width: 40rem) {
+  :root { --gutter: 1.15rem; }
+  body { font-size: 1rem; }
+  main { padding-left: 0; padding-right: 0; padding-bottom: 3rem; }
+  .chapter:not(:empty), .title-page { padding: 2rem var(--gutter); margin-bottom: .9rem; box-shadow: none; }
+  .book-section { border-top-width: .9rem; margin-top: 2rem; }
+  main p, main li { line-height: 1.5; }
+  main li { margin-bottom: .25rem; }
+  main ul, main ol { padding-left: 1.3rem; }
+  main h2 { font-size: 1.25rem; margin: 1.6rem 0 .7rem; }
+  main h3 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; }
+  .chapter-open h1 { font-size: 1.7rem; }
+  .chapter-number { font-size: 1.05rem; }
+  .title-page h1 { font-size: 1.7rem; }
+  main .env { padding: .5rem 0 .5rem .7rem; margin: 1.1rem 0; border-left-width: 3px; background: none; border-radius: 0; }
+  .copy-tex { opacity: .4; font-size: .7rem; }
+  #search, .tools select { font-size: 16px; }
+  .toolbar { transition: transform .2s; }
+  body.bar-hidden .toolbar { transform: translateY(-100%); }
+}
+@media print {
+  .book-section { content-visibility: visible; margin: 0; padding: 0; border: 0; }
+  .chapter:not(:empty), .title-page { padding: 0; }
+}
