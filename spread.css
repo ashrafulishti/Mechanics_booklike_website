@@ -1,0 +1,68 @@
+/* Two-page spread + full screen (desktop, contents hidden). Loaded after styles.css. */
+
+#btn-spread, #btn-full { white-space: nowrap; }
+#btn-spread[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 63.99rem) { #btn-spread { display: none; } }
+
+#pg-prev, #pg-next, #pg-text { display: none; }
+
+body.spread { overflow: hidden; height: 100vh; }
+body.spread #to-top { display: none !important; }
+
+body.spread main#book {
+  position: fixed; left: 0; right: 0; margin: 0 auto !important;
+  top: calc(var(--bar-h, 3.5rem) + .9rem); bottom: 2.7rem;
+  width: min(calc(100vw - 9rem), 104rem);
+  padding: 1.6rem 0 !important;
+  overflow: hidden;
+  column-count: 2; column-gap: 0; column-fill: auto;
+  column-rule: 1px solid var(--rule);
+  background: var(--paper);
+  background-image: linear-gradient(to right, transparent calc(50% - 3.2rem), rgb(0 0 0 / .07) 50%, transparent calc(50% + 3.2rem));
+  box-shadow: 0 2px 18px rgb(0 0 0 / .28);
+  border-radius: 3px;
+  scroll-behavior: auto;
+}
+
+body.spread .chapter:not(:empty), body.spread .title-page {
+  max-width: none; margin: 0 !important; padding: 0 2.6rem !important;
+  background: none; box-shadow: none; border: 0;
+}
+body.spread .chapter:not(:empty) { break-before: column; }
+body.spread .title-page { min-height: 0; height: 100%; break-after: column; }
+body.spread .spread-pad { display: block; height: 1px; margin: 0; padding: 0; break-before: column; }
+
+body.spread main h2 { margin-top: 1.8rem; }
+body.spread main h2, body.spread main h3, body.spread main h4, body.spread .env-head { break-after: avoid; }
+body.spread .sidenote { float: none !important; width: auto !important; margin: 1rem 0 !important; }
+body.spread figure, body.spread .sim, body.spread .quiz, body.spread .trap,
+body.spread .objectives, body.spread .blueprint, body.spread .takeaways,
+body.spread main table, body.spread .katex-display, body.spread .eq-wrap { break-inside: avoid; }
+body.spread main table { max-width: 100%; }
+
+/* page turners */
+body.spread #pg-prev, body.spread #pg-next {
+  display: grid; place-items: center; position: fixed; top: 50%; transform: translateY(-50%);
+  width: 3rem; height: 5rem; z-index: 25; font-size: 2rem; line-height: 1;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px;
+  cursor: pointer; opacity: .75;
+}
+body.spread #pg-prev { left: max(.6rem, calc((100vw - min(100vw - 9rem, 104rem)) / 2 - 3.6rem)); }
+body.spread #pg-next { right: max(.6rem, calc((100vw - min(100vw - 9rem, 104rem)) / 2 - 3.6rem)); }
+body.spread #pg-prev:hover, body.spread #pg-next:hover { opacity: 1; }
+body.spread #pg-prev:disabled, body.spread #pg-next:disabled { opacity: .2; cursor: default; }
+body.spread #pg-text {
+  display: block; position: fixed; left: 0; right: 0; bottom: .55rem; text-align: center;
+  font-variant: small-caps; letter-spacing: .06em; font-size: 1.05rem; color: var(--muted); z-index: 25;
+}
+
+/* full screen: the toolbar slides away until the pointer reaches the top edge */
+body.is-fullscreen.spread .toolbar { transition: transform .2s; }
+body.is-fullscreen.spread:not(.show-bar) .toolbar:not(:focus-within) { transform: translateY(-100%); }
+body.is-fullscreen.spread main#book { top: 1.2rem; bottom: 2.7rem; }
+
+@media print { #btn-spread, #btn-full, #pg-prev, #pg-next, #pg-text { display: none !important; } }
+
+/* Page breaks must not depend on what is on screen: lay every section out for real. */
+body.spread .book-section, body.spread .chapter { content-visibility: visible !important; contain-intrinsic-size: none !important; contain: none !important; }
+body.spread .book-section { margin: 0 !important; padding: 0 !important; border: 0 !important; }
